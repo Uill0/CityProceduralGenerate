@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b609e3c7f8cde34e99490514bef3439, type: 3}
+  m_Name: TreeData
+  m_EditorClassIdentifier: Assembly-CSharp::ResourceDefinition
+  resourceName: Tree
+  nodePrefab: {fileID: 2551326374252457440, guid: ce0174f99580edd45897cb5c44c4cc92, type: 3}
+  nodesPerField: 1
+  nodeSize: 1
+  regionScale: 0.1
+  depositScale: 0.3
+  regionThreshold: 0.6
+  depositThreshold: 0.6
+  maxAmount: 500

@@ -1,0 +1,97 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &4862012377149524066
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3252030393256621898}
+  - component: {fileID: 3249002992372204825}
+  - component: {fileID: 6036364882207828789}
+  - component: {fileID: -5677657770219047046}
+  m_Layer: 0
+  m_Name: CityPrefab
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3252030393256621898
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4862012377149524066}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 30.6065, y: 0, z: 29.27614}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &3249002992372204825
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4862012377149524066}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5c45489c87fc91f46aa6ba5c9486bac7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SettlementGrowthEngine
+  gridManager: {fileID: 0}
+  settlement: {fileID: 6036364882207828789}
+  residentialPrefabs:
+  - {fileID: 5559671979440849399, guid: 25b9ad2aef34818469ea9c1e15a67aa1, type: 3}
+  - {fileID: 9118064314513798469, guid: c18637be108c05b48a53e437faa4272b, type: 3}
+  innerBlockPrefabs: []
+  tickInterval: 1
+  growthRadius: 200
+  rules:
+  - input: 70
+    outputs:
+    - F+[
+    - 'F+F]'
+--- !u!114 &6036364882207828789
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4862012377149524066}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d9e9aa15da26cfe43a21254f921ef1be, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Settlement
+  settlementName: Vila
+  population: 500
+  nameLabel: {fileID: 0}
+  growthEngine: {fileID: 3249002992372204825}
+  spawner: {fileID: 0}
+--- !u!114 &-5677657770219047046
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4862012377149524066}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6a1227c049cdeeb48a2c560ffcc6292f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SettlementController
+  maxInitialTicks: 10
+  tickInterval: 1
+  growthInterval: 0.2
+  populationThreshold: 10
+  chanceCross: 1
+  phase2Ready: 0
+  timer: 0
