@@ -28,7 +28,17 @@ public class RoadPlacer : MonoBehaviour
     {
         if (tile == null || !tile.buildable) return;
 
-        if (tile.building != null) { Destroy(tile.building); tile.building = null; }
+        if (tile.building != null)
+        {
+            if (tile.urbanType == UrbanType.Road)
+            {
+                CityBenchmark.CityPlacementAudit.RecordValidReplacement(
+                    CityBenchmark.PlacementEntityKind.Road, tile.x, tile.z,
+                    "RoadPlacer_PlaceRoad", "ReplacedExistingRoadVisual");
+            }
+            Destroy(tile.building);
+            tile.building = null;
+        }
 
         tile.urbanType = UrbanType.Road;
         tile.type = TileType.Road;
@@ -70,7 +80,12 @@ public class RoadPlacer : MonoBehaviour
             foreach (var node in ownRoad.nodes)
                 RoadSystem.Instance.RemoveNode(node);
 
-        if (tile.building != null) { Destroy(tile.building); tile.building = null; }
+        if (tile.building != null)
+        {
+            Destroy(tile.building);
+            tile.building = null;
+        }
+        CityBenchmark.CityPlacementAudit.RecordValidRemoval();
 
         tile.urbanType = UrbanType.None;
         tile.type = TileType.Empty;
@@ -124,6 +139,9 @@ public class RoadPlacer : MonoBehaviour
     {   
         if (tile.building != null)
         {
+            CityBenchmark.CityPlacementAudit.RecordValidReplacement(
+                CityBenchmark.PlacementEntityKind.Road, tile.x, tile.z,
+                "RoadPlacer_BitmaskRefresh", "UpdatedExistingRoadVisual");
             Destroy(tile.building);
             tile.building = null;
         }
@@ -133,7 +151,7 @@ public class RoadPlacer : MonoBehaviour
 
         if (prefab != null)
         {
-           tile.building = Instantiate(prefab, tile.worldPosition, Quaternion.Euler(0, rotY, 0));
+           tile.building = Instantiate(prefab, tile.worldPosition, Quaternion.Euler(0, rotY, 0), transform);
         } 
     }
 

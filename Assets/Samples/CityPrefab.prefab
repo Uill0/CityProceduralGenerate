@@ -51,14 +51,16 @@ MonoBehaviour:
   residentialPrefabs:
   - {fileID: 5559671979440849399, guid: 25b9ad2aef34818469ea9c1e15a67aa1, type: 3}
   - {fileID: 9118064314513798469, guid: c18637be108c05b48a53e437faa4272b, type: 3}
+  - {fileID: 5559671979440849399, guid: 25b9ad2aef34818469ea9c1e15a67aa1, type: 3}
   innerBlockPrefabs: []
   tickInterval: 1
   growthRadius: 200
+  roadSeed: 0
   rules:
   - input: 70
     outputs:
+    - ']+F + F]'
     - F+[
-    - 'F+F]'
 --- !u!114 &6036364882207828789
 MonoBehaviour:
   m_ObjectHideFlags: 0

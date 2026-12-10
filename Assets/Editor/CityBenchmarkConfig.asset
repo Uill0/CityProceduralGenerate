@@ -1,0 +1,61 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0f8adfd2cd692de41941094284613421, type: 3}
+  m_Name: CityBenchmarkConfig
+  m_EditorClassIdentifier: Assembly-CSharp::CityBenchmark.CityBenchmarkConfig
+  runLabel: baseline
+  groundMaterial: {fileID: 2100000, guid: 4731ad07d8f539c4a90360a9e72c2fdd, type: 2}
+  resourceTypes: []
+  settlementPrefab: {fileID: 4862012377149524066, guid: 01b67afb7188a6d4c873b7a2dd0575ee, type: 3}
+  roadStraightPrefab: {fileID: 1286682434806455122, guid: b0c07840a0344fe4485cf3f45e4c2dc1, type: 3}
+  roadCornerPrefab: {fileID: 1339097130359701464, guid: 79342c40cb873e047869827e3e37971a, type: 3}
+  roadTJunctionPrefab: {fileID: 640932401983662714, guid: d0abc18772477fb45b815348ebaf8b32, type: 3}
+  roadCrossroadPrefab: {fileID: 7846874560801581657, guid: de0a1a2db4c143244bfe6b6d4a0e8299, type: 3}
+  roadDeadEndPrefab: {fileID: 2018710135186197114, guid: b99a8b8603047484c8168a583fe39bf5, type: 3}
+  seeds: 65000000ca0000002f010000
+  determinismRunsPerSeed: 2
+  syncBiomeSeedWithTestSeed: 1
+  fixedBiomeSeed: 0
+  chunkWidth: 30
+  chunkDepth: 30
+  gridWidth: 4
+  gridDepth: 4
+  tileSize: 1
+  regionCount: 40
+  biomeTypeCount: 3
+  villageCount: 3
+  minDistance: 20
+  poissonAttempts: 20
+  maxInitialTicks: 10
+  overrideGrowthRadius: 0
+  growthRadiusOverride: 200
+  overrideLSystemRules: 0
+  lSystemRulesOverride:
+  - input: 70
+    outputs:
+    - F+[
+    - 'F+F]'
+  maxGenerationTimeMs: 2000
+  minRoadConnectivityRatio: 0.9
+  minResidentialTilesPerSettlement: 1
+  checkGeometryBounds: 1
+  geometryOverlapTolerance: 0.02
+  maxDrawCalls: 300
+  maxBatches: 300
+  maxTriangles: 150000
+  requireRouteGraphNodes: 0
+  minRouteReachabilityRatio: 0.5
+  outputLocation: 0
+  folderName: BenchmarkResults
+  prettyPrintJson: 1
+  saveHistoryLog: 1
+  historyFileName: benchmark_history.json

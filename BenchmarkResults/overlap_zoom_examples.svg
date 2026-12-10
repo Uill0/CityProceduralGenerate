@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="780" viewBox="0 0 1500 780">
+  <defs>
+    <style>
+      text{font-family:Arial,sans-serif;fill:#18212b}.title{font-size:30px;font-weight:700}.sub{font-size:20px}.label{font-size:18px}.small{font-size:15px}.panel{fill:#f7f9fc;stroke:#b8c4d2;stroke-width:2}.tree{fill:#8ecf9a;stroke:#24733b;stroke-width:3}.house{fill:#8db7ed;stroke:#24558c;stroke-width:3}.inter{fill:#eb5962;fill-opacity:.75;stroke:#9b1522;stroke-width:2}.call{fill:#fff;stroke:#56677c;stroke-width:2}
+    </style>
+  </defs>
+  <rect width="1500" height="780" fill="#fff"/>
+  <text x="42" y="52" class="title">Ampliação das interseções Tree × Residential registradas no benchmark</text>
+  <text x="42" y="84" class="sub">Esquema dos limites visuais (AABB) e da parte comum. Os retângulos são ilustrativos; a caixa vermelha traz a medida calculada pelo teste.</text>
+
+  <rect x="35" y="115" width="700" height="605" rx="12" class="panel"/>
+  <text x="65" y="158" class="title">Exemplo A · células ortogonais</text>
+  <text x="65" y="190" class="label">Tree em (28,43) · Building (blue) em (28,44)</text>
+  <rect x="95" y="245" width="250" height="250" fill="#fff" stroke="#8998a9" stroke-width="2"/>
+  <rect x="345" y="245" width="250" height="250" fill="#fff" stroke="#8998a9" stroke-width="2"/>
+  <text x="175" y="525" class="label">tile (28,43)</text><text x="425" y="525" class="label">tile (28,44)</text>
+  <rect x="115" y="290" width="350" height="165" rx="12" class="tree"/>
+  <text x="200" y="380" class="title">Tree (AABB)</text>
+  <rect x="255" y="360" width="330" height="165" rx="12" class="house"/>
+  <text x="385" y="455" class="title">Building (AABB)</text>
+  <rect x="255" y="360" width="210" height="95" class="inter"/>
+  <path d="M455 360 L620 260" fill="none" stroke="#9b1522" stroke-width="3"/>
+  <rect x="405" y="210" width="285" height="82" rx="8" class="call"/>
+  <text x="422" y="242" class="label">Interseção medida</text><text x="422" y="270" class="label">0,816 × 0,770 × 0,047 m</text>
+  <text x="65" y="630" class="small">A caixa vermelha representa o volume comum calculado entre os Bounds combinados dos MeshRenderers.</text>
+  <text x="65" y="658" class="small">A profundidade comum é pequena (0,047 m), mas excede a tolerância configurada (0,020 m).</text>
+
+  <rect x="765" y="115" width="700" height="605" rx="12" class="panel"/>
+  <text x="795" y="158" class="title">Exemplo B · células diagonais</text>
+  <text x="795" y="190" class="label">Tree em (50,85) · Building (blue) em (49,86)</text>
+  <rect x="835" y="245" width="250" height="250" fill="#fff" stroke="#8998a9" stroke-width="2"/>
+  <rect x="1085" y="245" width="250" height="250" fill="#fff" stroke="#8998a9" stroke-width="2"/>
+  <text x="875" y="525" class="label">tile (49,86)</text><text x="1125" y="525" class="label">tile (50,85)</text>
+  <rect x="890" y="290" width="320" height="200" rx="12" class="house"/>
+  <text x="930" y="390" class="title">Building (AABB)</text>
+  <rect x="1040" y="350" width="310" height="165" rx="12" class="tree"/>
+  <text x="1150" y="460" class="title">Tree (AABB)</text>
+  <rect x="1040" y="350" width="170" height="140" class="inter"/>
+  <path d="M1190 355 L1365 270" fill="none" stroke="#9b1522" stroke-width="3"/>
+  <rect x="1170" y="210" width="265" height="82" rx="8" class="call"/>
+  <text x="1186" y="242" class="label">Interseção medida</text><text x="1186" y="270" class="label">0,060 × 0,770 × 0,917 m</text>
+  <text x="795" y="630" class="small">A grade lógica permite que cada objeto pertença a uma célula diferente.</text>
+  <text x="795" y="658" class="small">Os Bounds 3D ainda se cruzam: a grade não garante separação física dos modelos.</text>
+</svg>

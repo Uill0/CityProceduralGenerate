@@ -1,0 +1,740 @@
+{
+    "schemaVersion": "2.0",
+    "runLabel": "baseline",
+    "timestampUtc": "2026-12-09T11:27:46.8329827Z",
+    "unityVersion": "6000.2.14f1",
+    "config": {
+        "chunkWidth": 30,
+        "chunkDepth": 30,
+        "gridWidth": 4,
+        "gridDepth": 4,
+        "tileSize": 1,
+        "villageCount": 3,
+        "minDistance": 20.0,
+        "maxInitialTicks": 10,
+        "overrideGrowthRadius": false,
+        "growthRadiusOverride": 200.0,
+        "overrideLSystemRules": false,
+        "determinismRunsPerSeed": 2,
+        "maxGenerationTimeMs": 2000.0,
+        "minRoadConnectivityRatio": 0.8999999761581421,
+        "minResidentialTilesPerSettlement": 1,
+        "checkGeometryBounds": true,
+        "geometryOverlapTolerance": 0.019999999552965165
+    },
+    "summary": {
+        "totalSeeds": 3,
+        "totalRuns": 6,
+        "deterministicSeedsPassed": 3,
+        "passedRuns": 6,
+        "avgTotalGenerationTimeMs": 111.44303131103516,
+        "maxTotalGenerationTimeMs": 133.14639282226563,
+        "avgSettlementRoadConnectivityRatio": 1.0,
+        "avgResidentialTiles": 711.0,
+        "totalInvalidAcceptances": 0,
+        "totalOccupancyIssues": 0,
+        "totalProhibitedVisualOverlaps": 0
+    },
+    "seedDiversity": {
+        "seedsTested": 3,
+        "uniqueCityLayouts": 1,
+        "uniqueSettlementLayouts": 1,
+        "cityVariesWithSeed": false,
+        "explanation": "Todas as 3 seeds produziram exatamente o mesmo traçado urbano (1 layout único). O L-System usa ruleStep sequencial e o posicionamento de vilas/casas é determinístico sem consumir seed."
+    },
+    "seedResults": [
+        {
+            "seed": 101,
+            "isDeterministic": true,
+            "determinismDiffs": [],
+            "runs": [
+                {
+                    "runIndex": 0,
+                    "passed": true,
+                    "verdict": "Approved",
+                    "failures": [],
+                    "timing": {
+                        "mapAndGridMs": 9.458700180053711,
+                        "settlementSpawnMs": 22.625499725341798,
+                        "lSystemTotalMs": 64.4375991821289,
+                        "lSystemAvgTickMs": 6.443759918212891,
+                        "lSystemMaxTickMs": 13.523300170898438,
+                        "fillBlocksAndBuildingsMs": 17.729799270629884,
+                        "totalMs": 114.33979797363281
+                    },
+                    "gridSummary": {
+                        "mapWidth": 120,
+                        "mapDepth": 120,
+                        "totalTiles": 14400,
+                        "roadTiles": 868,
+                        "residentialTiles": 711,
+                        "resourceTiles": 0,
+                        "emptyTiles": 12821,
+                        "settlementCount": 3
+                    },
+                    "roadContinuity": {
+                        "totalRoadTiles": 868,
+                        "connectedComponents": 3,
+                        "largestComponentTiles": 338,
+                        "largestComponentRatio": 0.3894009292125702,
+                        "minSettlementLargestComponentRatio": 1.0,
+                        "avgSettlementLargestComponentRatio": 1.0,
+                        "isolatedRoadTiles": 0,
+                        "deadEndTiles": 33,
+                        "degree2Tiles": 725,
+                        "tJunctionTiles": 35,
+                        "crossroadTiles": 75,
+                        "missingVisualTiles": 0,
+                        "perSettlement": [
+                            {
+                                "settlementName": "Vila Arvore",
+                                "roadTiles": 291,
+                                "residentialTiles": 234,
+                                "connectedComponents": 1,
+                                "largestComponentTiles": 291,
+                                "largestComponentRatio": 1.0
+                            },
+                            {
+                                "settlementName": "Vila Pedra",
+                                "roadTiles": 239,
+                                "residentialTiles": 198,
+                                "connectedComponents": 1,
+                                "largestComponentTiles": 239,
+                                "largestComponentRatio": 1.0
+                            },
+                            {
+                                "settlementName": "Vila Rio",
+                                "roadTiles": 338,
+                                "residentialTiles": 279,
+                                "connectedComponents": 1,
+                                "largestComponentTiles": 338,
+                                "largestComponentRatio": 1.0
+                            }
+                        ]
+                    },
+                    "placementAudit": {
+                        "attemptUnit": "InitialRequestWithSearchTrace",
+                        "totalRequests": 12733,
+                        "totalPositionsExamined": 11789,
+                        "settlementRequests": 3,
+                        "roadRequests": 12019,
+                        "residentialRequests": 711,
+                        "acceptedCount": 1582,
+                        "detouredCount": 0,
+                        "updatedExistingRoadCount": 11151,
+                        "blockedCount": 0,
+                        "invalidAcceptanceCount": 0,
+                        "validReplacements": 944,
+                        "validRemovals": 0,
+                        "anomalies": []
+                    },
+                    "occupancyCheck": {
+                        "sceneRoadObjects": 868,
+                        "sceneBuildingObjects": 711,
+                        "sceneResourceObjects": 0,
+                        "occupiedCellsCount": 1579,
+                        "validReplacementsDiscounted": 944,
+                        "validRemovalsDiscounted": 0,
+                        "forbiddenConflicts": 0,
+                        "missingSceneObjects": 0,
+                        "orphanSceneObjects": 0,
+                        "stateDivergences": 0,
+                        "anomalies": []
+                    },
+                    "geometryCheck": {
+                        "geometryScope": "VisualBoundsAndLogicalGrid",
+                        "visualGeometryChecked": true,
+                        "objectsInspected": 1579,
+                        "objectsWithoutRenderer": 0,
+                        "acceptableRoadJunctionContacts": 0,
+                        "boundaryTouchesWithinTolerance": 0,
+                        "prohibitedOverlaps": 0,
+                        "anomalies": []
+                    },
+                    "determinismSnapshot": {
+                        "settlementLayoutHash": "7FE74A5C4F0DF571",
+                        "gridUrbanHash": "9054582B6017F86D",
+                        "settlementCount": 3,
+                        "roadTileCount": 868,
+                        "residentialTileCount": 711,
+                        "resourceTileCount": 0
+                    }
+                },
+                {
+                    "runIndex": 1,
+                    "passed": true,
+                    "verdict": "Approved",
+                    "failures": [],
+                    "timing": {
+                        "mapAndGridMs": 16.191999435424806,
+                        "settlementSpawnMs": 23.244199752807618,
+                        "lSystemTotalMs": 62.32390213012695,
+                        "lSystemAvgTickMs": 6.232390403747559,
+                        "lSystemMaxTickMs": 13.853899955749512,
+                        "fillBlocksAndBuildingsMs": 15.068099975585938,
+                        "totalMs": 116.83260345458985
+                    },
+                    "gridSummary": {
+                        "mapWidth": 120,
+                        "mapDepth": 120,
+                        "totalTiles": 14400,
+                        "roadTiles": 868,
+                        "residentialTiles": 711,
+                        "resourceTiles": 0,
+                        "emptyTiles": 12821,
+                        "settlementCount": 3
+                    },
+                    "roadContinuity": {
+                        "totalRoadTiles": 868,
+                        "connectedComponents": 3,
+                        "largestComponentTiles": 338,
+                        "largestComponentRatio": 0.3894009292125702,
+                        "minSettlementLargestComponentRatio": 1.0,
+                        "avgSettlementLargestComponentRatio": 1.0,
+                        "isolatedRoadTiles": 0,
+                        "deadEndTiles": 33,
+                        "degree2Tiles": 725,
+                        "tJunctionTiles": 35,
+                        "crossroadTiles": 75,
+                        "missingVisualTiles": 0,
+                        "perSettlement": [
+                            {
+                                "settlementName": "Vila Arvore",
+                                "roadTiles": 291,
+                                "residentialTiles": 234,
+                                "connectedComponents": 1,
+                                "largestComponentTiles": 291,
+                                "largestComponentRatio": 1.0
+                            },
+                            {
+                                "settlementName": "Vila Pedra",
+                                "roadTiles": 239,
+                                "residentialTiles": 198,
+                                "connectedComponents": 1,
+                                "largestComponentTiles": 239,
+                                "largestComponentRatio": 1.0
+                            },
+                            {
+                                "settlementName": "Vila Rio",
+                                "roadTiles": 338,
+                                "residentialTiles": 279,
+                                "connectedComponents": 1,
+                                "largestComponentTiles": 338,
+                                "largestComponentRatio": 1.0
+                            }
+                        ]
+                    },
+                    "placementAudit": {
+                        "attemptUnit": "InitialRequestWithSearchTrace",
+                        "totalRequests": 12733,
+                        "totalPositionsExamined": 11789,
+                        "settlementRequests": 3,
+                        "roadRequests": 12019,
+                        "residentialRequests": 711,
+                        "acceptedCount": 1582,
+                        "detouredCount": 0,
+                        "updatedExistingRoadCount": 11151,
+                        "blockedCount": 0,
+                        "invalidAcceptanceCount": 0,
+                        "validReplacements": 944,
+                        "validRemovals": 0,
+                        "anomalies": []
+                    },
+                    "occupancyCheck": {
+                        "sceneRoadObjects": 868,
+                        "sceneBuildingObjects": 711,
+                        "sceneResourceObjects": 0,
+                        "occupiedCellsCount": 1579,
+                        "validReplacementsDiscounted": 944,
+                        "validRemovalsDiscounted": 0,
+                        "forbiddenConflicts": 0,
+                        "missingSceneObjects": 0,
+                        "orphanSceneObjects": 0,
+                        "stateDivergences": 0,
+                        "anomalies": []
+                    },
+                    "geometryCheck": {
+                        "geometryScope": "VisualBoundsAndLogicalGrid",
+                        "visualGeometryChecked": true,
+                        "objectsInspected": 1579,
+                        "objectsWithoutRenderer": 0,
+                        "acceptableRoadJunctionContacts": 0,
+                        "boundaryTouchesWithinTolerance": 0,
+                        "prohibitedOverlaps": 0,
+                        "anomalies": []
+                    },
+                    "determinismSnapshot": {
+                        "settlementLayoutHash": "7FE74A5C4F0DF571",
+                        "gridUrbanHash": "9054582B6017F86D",
+                        "settlementCount": 3,
+                        "roadTileCount": 868,
+                        "residentialTileCount": 711,
+                        "resourceTileCount": 0
+                    }
+                }
+            ]
+        },
+        {
+            "seed": 202,
+            "isDeterministic": true,
+            "determinismDiffs": [],
+            "runs": [
+                {
+                    "runIndex": 0,
+                    "passed": true,
+                    "verdict": "Approved",
+                    "failures": [],
+                    "timing": {
+                        "mapAndGridMs": 12.05049991607666,
+                        "settlementSpawnMs": 6.305699825286865,
+                        "lSystemTotalMs": 62.31549835205078,
+                        "lSystemAvgTickMs": 6.2315497398376469,
+                        "lSystemMaxTickMs": 13.719499588012696,
+                        "fillBlocksAndBuildingsMs": 15.034600257873536,
+                        "totalMs": 95.70929718017578
+                    },
+                    "gridSummary": {
+                        "mapWidth": 120,
+                        "mapDepth": 120,
+                        "totalTiles": 14400,
+                        "roadTiles": 868,
+                        "residentialTiles": 711,
+                        "resourceTiles": 0,
+                        "emptyTiles": 12821,
+                        "settlementCount": 3
+                    },
+                    "roadContinuity": {
+                        "totalRoadTiles": 868,
+                        "connectedComponents": 3,
+                        "largestComponentTiles": 338,
+                        "largestComponentRatio": 0.3894009292125702,
+                        "minSettlementLargestComponentRatio": 1.0,
+                        "avgSettlementLargestComponentRatio": 1.0,
+                        "isolatedRoadTiles": 0,
+                        "deadEndTiles": 33,
+                        "degree2Tiles": 725,
+                        "tJunctionTiles": 35,
+                        "crossroadTiles": 75,
+                        "missingVisualTiles": 0,
+                        "perSettlement": [
+                            {
+                                "settlementName": "Vila Arvore",
+                                "roadTiles": 291,
+                                "residentialTiles": 234,
+                                "connectedComponents": 1,
+                                "largestComponentTiles": 291,
+                                "largestComponentRatio": 1.0
+                            },
+                            {
+                                "settlementName": "Vila Pedra",
+                                "roadTiles": 239,
+                                "residentialTiles": 198,
+                                "connectedComponents": 1,
+                                "largestComponentTiles": 239,
+                                "largestComponentRatio": 1.0
+                            },
+                            {
+                                "settlementName": "Vila Rio",
+                                "roadTiles": 338,
+                                "residentialTiles": 279,
+                                "connectedComponents": 1,
+                                "largestComponentTiles": 338,
+                                "largestComponentRatio": 1.0
+                            }
+                        ]
+                    },
+                    "placementAudit": {
+                        "attemptUnit": "InitialRequestWithSearchTrace",
+                        "totalRequests": 12733,
+                        "totalPositionsExamined": 11789,
+                        "settlementRequests": 3,
+                        "roadRequests": 12019,
+                        "residentialRequests": 711,
+                        "acceptedCount": 1582,
+                        "detouredCount": 0,
+                        "updatedExistingRoadCount": 11151,
+                        "blockedCount": 0,
+                        "invalidAcceptanceCount": 0,
+                        "validReplacements": 944,
+                        "validRemovals": 0,
+                        "anomalies": []
+                    },
+                    "occupancyCheck": {
+                        "sceneRoadObjects": 868,
+                        "sceneBuildingObjects": 711,
+                        "sceneResourceObjects": 0,
+                        "occupiedCellsCount": 1579,
+                        "validReplacementsDiscounted": 944,
+                        "validRemovalsDiscounted": 0,
+                        "forbiddenConflicts": 0,
+                        "missingSceneObjects": 0,
+                        "orphanSceneObjects": 0,
+                        "stateDivergences": 0,
+                        "anomalies": []
+                    },
+                    "geometryCheck": {
+                        "geometryScope": "VisualBoundsAndLogicalGrid",
+                        "visualGeometryChecked": true,
+                        "objectsInspected": 1579,
+                        "objectsWithoutRenderer": 0,
+                        "acceptableRoadJunctionContacts": 0,
+                        "boundaryTouchesWithinTolerance": 0,
+                        "prohibitedOverlaps": 0,
+                        "anomalies": []
+                    },
+                    "determinismSnapshot": {
+                        "settlementLayoutHash": "7FE74A5C4F0DF571",
+                        "gridUrbanHash": "9054582B6017F86D",
+                        "settlementCount": 3,
+                        "roadTileCount": 868,
+                        "residentialTileCount": 711,
+                        "resourceTileCount": 0
+                    }
+                },
+                {
+                    "runIndex": 1,
+                    "passed": true,
+                    "verdict": "Approved",
+                    "failures": [],
+                    "timing": {
+                        "mapAndGridMs": 8.657699584960938,
+                        "settlementSpawnMs": 5.1875,
+                        "lSystemTotalMs": 62.14030456542969,
+                        "lSystemAvgTickMs": 6.2140302658081059,
+                        "lSystemMaxTickMs": 13.735799789428711,
+                        "fillBlocksAndBuildingsMs": 18.138500213623048,
+                        "totalMs": 94.12779998779297
+                    },
+                    "gridSummary": {
+                        "mapWidth": 120,
+                        "mapDepth": 120,
+                        "totalTiles": 14400,
+                        "roadTiles": 868,
+                        "residentialTiles": 711,
+                        "resourceTiles": 0,
+                        "emptyTiles": 12821,
+                        "settlementCount": 3
+                    },
+                    "roadContinuity": {
+                        "totalRoadTiles": 868,
+                        "connectedComponents": 3,
+                        "largestComponentTiles": 338,
+                        "largestComponentRatio": 0.3894009292125702,
+                        "minSettlementLargestComponentRatio": 1.0,
+                        "avgSettlementLargestComponentRatio": 1.0,
+                        "isolatedRoadTiles": 0,
+                        "deadEndTiles": 33,
+                        "degree2Tiles": 725,
+                        "tJunctionTiles": 35,
+                        "crossroadTiles": 75,
+                        "missingVisualTiles": 0,
+                        "perSettlement": [
+                            {
+                                "settlementName": "Vila Arvore",
+                                "roadTiles": 291,
+                                "residentialTiles": 234,
+                                "connectedComponents": 1,
+                                "largestComponentTiles": 291,
+                                "largestComponentRatio": 1.0
+                            },
+                            {
+                                "settlementName": "Vila Pedra",
+                                "roadTiles": 239,
+                                "residentialTiles": 198,
+                                "connectedComponents": 1,
+                                "largestComponentTiles": 239,
+                                "largestComponentRatio": 1.0
+                            },
+                            {
+                                "settlementName": "Vila Rio",
+                                "roadTiles": 338,
+                                "residentialTiles": 279,
+                                "connectedComponents": 1,
+                                "largestComponentTiles": 338,
+                                "largestComponentRatio": 1.0
+                            }
+                        ]
+                    },
+                    "placementAudit": {
+                        "attemptUnit": "InitialRequestWithSearchTrace",
+                        "totalRequests": 12733,
+                        "totalPositionsExamined": 11789,
+                        "settlementRequests": 3,
+                        "roadRequests": 12019,
+                        "residentialRequests": 711,
+                        "acceptedCount": 1582,
+                        "detouredCount": 0,
+                        "updatedExistingRoadCount": 11151,
+                        "blockedCount": 0,
+                        "invalidAcceptanceCount": 0,
+                        "validReplacements": 944,
+                        "validRemovals": 0,
+                        "anomalies": []
+                    },
+                    "occupancyCheck": {
+                        "sceneRoadObjects": 868,
+                        "sceneBuildingObjects": 711,
+                        "sceneResourceObjects": 0,
+                        "occupiedCellsCount": 1579,
+                        "validReplacementsDiscounted": 944,
+                        "validRemovalsDiscounted": 0,
+                        "forbiddenConflicts": 0,
+                        "missingSceneObjects": 0,
+                        "orphanSceneObjects": 0,
+                        "stateDivergences": 0,
+                        "anomalies": []
+                    },
+                    "geometryCheck": {
+                        "geometryScope": "VisualBoundsAndLogicalGrid",
+                        "visualGeometryChecked": true,
+                        "objectsInspected": 1579,
+                        "objectsWithoutRenderer": 0,
+                        "acceptableRoadJunctionContacts": 0,
+                        "boundaryTouchesWithinTolerance": 0,
+                        "prohibitedOverlaps": 0,
+                        "anomalies": []
+                    },
+                    "determinismSnapshot": {
+                        "settlementLayoutHash": "7FE74A5C4F0DF571",
+                        "gridUrbanHash": "9054582B6017F86D",
+                        "settlementCount": 3,
+                        "roadTileCount": 868,
+                        "residentialTileCount": 711,
+                        "resourceTileCount": 0
+                    }
+                }
+            ]
+        },
+        {
+            "seed": 303,
+            "isDeterministic": true,
+            "determinismDiffs": [],
+            "runs": [
+                {
+                    "runIndex": 0,
+                    "passed": true,
+                    "verdict": "Approved",
+                    "failures": [],
+                    "timing": {
+                        "mapAndGridMs": 32.58060073852539,
+                        "settlementSpawnMs": 17.786500930786134,
+                        "lSystemTotalMs": 68.22239685058594,
+                        "lSystemAvgTickMs": 6.822239875793457,
+                        "lSystemMaxTickMs": 14.184200286865235,
+                        "fillBlocksAndBuildingsMs": 14.550600051879883,
+                        "totalMs": 133.14639282226563
+                    },
+                    "gridSummary": {
+                        "mapWidth": 120,
+                        "mapDepth": 120,
+                        "totalTiles": 14400,
+                        "roadTiles": 868,
+                        "residentialTiles": 711,
+                        "resourceTiles": 0,
+                        "emptyTiles": 12821,
+                        "settlementCount": 3
+                    },
+                    "roadContinuity": {
+                        "totalRoadTiles": 868,
+                        "connectedComponents": 3,
+                        "largestComponentTiles": 338,
+                        "largestComponentRatio": 0.3894009292125702,
+                        "minSettlementLargestComponentRatio": 1.0,
+                        "avgSettlementLargestComponentRatio": 1.0,
+                        "isolatedRoadTiles": 0,
+                        "deadEndTiles": 33,
+                        "degree2Tiles": 725,
+                        "tJunctionTiles": 35,
+                        "crossroadTiles": 75,
+                        "missingVisualTiles": 0,
+                        "perSettlement": [
+                            {
+                                "settlementName": "Vila Arvore",
+                                "roadTiles": 291,
+                                "residentialTiles": 234,
+                                "connectedComponents": 1,
+                                "largestComponentTiles": 291,
+                                "largestComponentRatio": 1.0
+                            },
+                            {
+                                "settlementName": "Vila Pedra",
+                                "roadTiles": 239,
+                                "residentialTiles": 198,
+                                "connectedComponents": 1,
+                                "largestComponentTiles": 239,
+                                "largestComponentRatio": 1.0
+                            },
+                            {
+                                "settlementName": "Vila Rio",
+                                "roadTiles": 338,
+                                "residentialTiles": 279,
+                                "connectedComponents": 1,
+                                "largestComponentTiles": 338,
+                                "largestComponentRatio": 1.0
+                            }
+                        ]
+                    },
+                    "placementAudit": {
+                        "attemptUnit": "InitialRequestWithSearchTrace",
+                        "totalRequests": 12733,
+                        "totalPositionsExamined": 11789,
+                        "settlementRequests": 3,
+                        "roadRequests": 12019,
+                        "residentialRequests": 711,
+                        "acceptedCount": 1582,
+                        "detouredCount": 0,
+                        "updatedExistingRoadCount": 11151,
+                        "blockedCount": 0,
+                        "invalidAcceptanceCount": 0,
+                        "validReplacements": 944,
+                        "validRemovals": 0,
+                        "anomalies": []
+                    },
+                    "occupancyCheck": {
+                        "sceneRoadObjects": 868,
+                        "sceneBuildingObjects": 711,
+                        "sceneResourceObjects": 0,
+                        "occupiedCellsCount": 1579,
+                        "validReplacementsDiscounted": 944,
+                        "validRemovalsDiscounted": 0,
+                        "forbiddenConflicts": 0,
+                        "missingSceneObjects": 0,
+                        "orphanSceneObjects": 0,
+                        "stateDivergences": 0,
+                        "anomalies": []
+                    },
+                    "geometryCheck": {
+                        "geometryScope": "VisualBoundsAndLogicalGrid",
+                        "visualGeometryChecked": true,
+                        "objectsInspected": 1579,
+                        "objectsWithoutRenderer": 0,
+                        "acceptableRoadJunctionContacts": 0,
+                        "boundaryTouchesWithinTolerance": 0,
+                        "prohibitedOverlaps": 0,
+                        "anomalies": []
+                    },
+                    "determinismSnapshot": {
+                        "settlementLayoutHash": "7FE74A5C4F0DF571",
+                        "gridUrbanHash": "9054582B6017F86D",
+                        "settlementCount": 3,
+                        "roadTileCount": 868,
+                        "residentialTileCount": 711,
+                        "resourceTileCount": 0
+                    }
+                },
+                {
+                    "runIndex": 1,
+                    "passed": true,
+                    "verdict": "Approved",
+                    "failures": [],
+                    "timing": {
+                        "mapAndGridMs": 10.87969970703125,
+                        "settlementSpawnMs": 26.544200897216798,
+                        "lSystemTotalMs": 62.22610092163086,
+                        "lSystemAvgTickMs": 6.222609996795654,
+                        "lSystemMaxTickMs": 14.080100059509278,
+                        "fillBlocksAndBuildingsMs": 14.848899841308594,
+                        "totalMs": 114.5022964477539
+                    },
+                    "gridSummary": {
+                        "mapWidth": 120,
+                        "mapDepth": 120,
+                        "totalTiles": 14400,
+                        "roadTiles": 868,
+                        "residentialTiles": 711,
+                        "resourceTiles": 0,
+                        "emptyTiles": 12821,
+                        "settlementCount": 3
+                    },
+                    "roadContinuity": {
+                        "totalRoadTiles": 868,
+                        "connectedComponents": 3,
+                        "largestComponentTiles": 338,
+                        "largestComponentRatio": 0.3894009292125702,
+                        "minSettlementLargestComponentRatio": 1.0,
+                        "avgSettlementLargestComponentRatio": 1.0,
+                        "isolatedRoadTiles": 0,
+                        "deadEndTiles": 33,
+                        "degree2Tiles": 725,
+                        "tJunctionTiles": 35,
+                        "crossroadTiles": 75,
+                        "missingVisualTiles": 0,
+                        "perSettlement": [
+                            {
+                                "settlementName": "Vila Arvore",
+                                "roadTiles": 291,
+                                "residentialTiles": 234,
+                                "connectedComponents": 1,
+                                "largestComponentTiles": 291,
+                                "largestComponentRatio": 1.0
+                            },
+                            {
+                                "settlementName": "Vila Pedra",
+                                "roadTiles": 239,
+                                "residentialTiles": 198,
+                                "connectedComponents": 1,
+                                "largestComponentTiles": 239,
+                                "largestComponentRatio": 1.0
+                            },
+                            {
+                                "settlementName": "Vila Rio",
+                                "roadTiles": 338,
+                                "residentialTiles": 279,
+                                "connectedComponents": 1,
+                                "largestComponentTiles": 338,
+                                "largestComponentRatio": 1.0
+                            }
+                        ]
+                    },
+                    "placementAudit": {
+                        "attemptUnit": "InitialRequestWithSearchTrace",
+                        "totalRequests": 12733,
+                        "totalPositionsExamined": 11789,
+                        "settlementRequests": 3,
+                        "roadRequests": 12019,
+                        "residentialRequests": 711,
+                        "acceptedCount": 1582,
+                        "detouredCount": 0,
+                        "updatedExistingRoadCount": 11151,
+                        "blockedCount": 0,
+                        "invalidAcceptanceCount": 0,
+                        "validReplacements": 944,
+                        "validRemovals": 0,
+                        "anomalies": []
+                    },
+                    "occupancyCheck": {
+                        "sceneRoadObjects": 868,
+                        "sceneBuildingObjects": 711,
+                        "sceneResourceObjects": 0,
+                        "occupiedCellsCount": 1579,
+                        "validReplacementsDiscounted": 944,
+                        "validRemovalsDiscounted": 0,
+                        "forbiddenConflicts": 0,
+                        "missingSceneObjects": 0,
+                        "orphanSceneObjects": 0,
+                        "stateDivergences": 0,
+                        "anomalies": []
+                    },
+                    "geometryCheck": {
+                        "geometryScope": "VisualBoundsAndLogicalGrid",
+                        "visualGeometryChecked": true,
+                        "objectsInspected": 1579,
+                        "objectsWithoutRenderer": 0,
+                        "acceptableRoadJunctionContacts": 0,
+                        "boundaryTouchesWithinTolerance": 0,
+                        "prohibitedOverlaps": 0,
+                        "anomalies": []
+                    },
+                    "determinismSnapshot": {
+                        "settlementLayoutHash": "7FE74A5C4F0DF571",
+                        "gridUrbanHash": "9054582B6017F86D",
+                        "settlementCount": 3,
+                        "roadTileCount": 868,
+                        "residentialTileCount": 711,
+                        "resourceTileCount": 0
+                    }
+                }
+            ]
+        }
+    ]
+}

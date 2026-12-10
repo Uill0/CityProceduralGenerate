@@ -1,5 +1,6 @@
 using UnityEngine;
 using System.Collections.Generic;
+using System.Text;
 
 public class SettlementGrowthEngine : MonoBehaviour
 {
@@ -17,6 +18,12 @@ public class SettlementGrowthEngine : MonoBehaviour
 
     private const string Axiom = "F[+F][-F][++F][--F]";
     private string currentSentence;
+    private int ruleStep;
+    private bool originInitialized;
+    private System.Random roadRng;
+
+    [Header("Seed das Estradas")]
+    public int roadSeed = 12345;
 
     [Header("Regras L-System")]
     public List<LSystemRule> rules = new List<LSystemRule>();
@@ -30,35 +37,102 @@ public class SettlementGrowthEngine : MonoBehaviour
 
     void Start()
     {
+        InitializeOrigin();
+    }
+
+    public void InitializeOrigin()
+    {
+        if (originInitialized) return;
+        originInitialized = true;
+
         currentSentence = Axiom;
+        ruleStep = 0;
+        roadRng = new System.Random(roadSeed);
+
+        if (gridManager == null) return;
         GridTile origin = gridManager.GetTileAtWorldPos(transform.position);
+        if (origin == null)
+        {
+            CityBenchmark.CityPlacementAudit.RecordAttempt(
+                CityBenchmark.PlacementEntityKind.Road, -1, -1, -1, -1, 1,
+                "OutOfBounds", "AxiomOrigin",
+                CityBenchmark.PlacementDecision.Blocked, "OriginOutOfBounds");
+            return;
+        }
+
+        string prev = CityBenchmark.CityPlacementAudit.DescribeTileOccupant(origin);
+        bool validOrigin = origin.buildable && !origin.hasResource;
+        bool alreadyRoad = origin.urbanType == UrbanType.Road;
+
         ClaimRoad(origin);
+
+        if (!origin.buildable)
+        {
+            CityBenchmark.CityPlacementAudit.RecordAttempt(
+                CityBenchmark.PlacementEntityKind.Road, origin.x, origin.z, -1, -1, 1,
+                prev, "AxiomOrigin",
+                CityBenchmark.PlacementDecision.Blocked, "OriginNonBuildable");
+        }
+        else if (!validOrigin)
+        {
+            CityBenchmark.CityPlacementAudit.RecordAttempt(
+                CityBenchmark.PlacementEntityKind.Road, origin.x, origin.z, origin.x, origin.z, 1,
+                prev, "AxiomOrigin",
+                CityBenchmark.PlacementDecision.InvalidAcceptance, $"OriginPlacedOn_{prev}");
+        }
+        else
+        {
+            CityBenchmark.CityPlacementAudit.RecordAttempt(
+                CityBenchmark.PlacementEntityKind.Road, origin.x, origin.z, origin.x, origin.z, 1,
+                prev, "AxiomOrigin",
+                alreadyRoad ? CityBenchmark.PlacementDecision.UpdatedExistingRoad : CityBenchmark.PlacementDecision.Accepted,
+                alreadyRoad ? "ExistingRoadOrigin" : "OriginTile");
+        }
     }
 
     // L-SYSTEM
 
     void EvolveLSystem()
     {
-        string next = "";
-        foreach (char c in currentSentence)
+        if (string.IsNullOrEmpty(currentSentence))
+            currentSentence = Axiom;
+
+        var next = new StringBuilder(currentSentence.Length * 2);
+        for (int i = 0; i < currentSentence.Length; i++)
         {
+            char c = currentSentence[i];
             bool replaced = false;
-            foreach (var rule in rules)
+
+            for (int r = 0; r < rules.Count; r++)
             {
-                if (c == rule.input)
+                var rule = rules[r];
+                if (c == rule.input && rule.outputs != null && rule.outputs.Length > 0)
                 {
-                    next += rule.outputs[Random.Range(0, rule.outputs.Length)];
+                    // Seleção determinística sem depender de UnityEngine.Random
+                    next.Append(rule.outputs[roadRng.Next(rule.outputs.Length)]);
+                    ruleStep++;
                     replaced = true;
                     break;
                 }
             }
-            if (!replaced) next += c;
+
+            if (!replaced) next.Append(c);
         }
-        currentSentence = next;
+
+        currentSentence = next.ToString();
+    }
+
+    public void SetRoadSeed(int seed)
+    {
+        roadSeed = seed;
+        roadRng = new System.Random(roadSeed);
+        ruleStep = 0;
     }
 
     void DrawRoads()
     {
+        if (gridManager == null || string.IsNullOrEmpty(currentSentence)) return;
+
         var stack = new Stack<(Vector2Int pos, Vector2Int dir)>();
         GridTile start = gridManager.GetTileAtWorldPos(transform.position);
         if (start == null) return;
@@ -66,13 +140,15 @@ public class SettlementGrowthEngine : MonoBehaviour
         Vector2Int pos = new Vector2Int(start.x, start.z);
         Vector2Int dir = Vector2Int.up;
 
-        foreach (char c in currentSentence)
+        for (int i = 0; i < currentSentence.Length; i++)
         {
+            char c = currentSentence[i];
             switch (c)
             {
                 case 'F':
-            //  for (int i = 0; i < 4; i++) { pos += dir; TryClaimRoad(pos); } break;
-                for (int i = 0; i < 4; i++) { if (!StepForwardWithDetour(ref pos, dir)); } break;
+                    for (int step = 0; step < 4; step++)
+                        StepForwardWithDetour(ref pos, dir);
+                    break;
                 case '+': dir = new Vector2Int( dir.y, -dir.x); break;
                 case '-': dir = new Vector2Int(-dir.y,  dir.x); break;
                 case '[': stack.Push((pos, dir)); break;
@@ -83,13 +159,45 @@ public class SettlementGrowthEngine : MonoBehaviour
 
     bool TryClaimRoad(Vector2Int gridPos)
     {
-        GridTile t = gridManager.GetTile(gridPos.x, gridPos.y);
-        if (t == null || !t.buildable || t.hasResource) return false;
+        return TryClaimRoadInternal(gridPos, out _, out _, out _);
+    }
 
-        if (t.urbanType == UrbanType.Road) return true;
+    bool TryClaimRoadInternal(Vector2Int gridPos, out string failReason, out string previousOccupant, out bool wasExistingRoad)
+    {
+        failReason = string.Empty;
+        wasExistingRoad = false;
+
+        GridTile t = gridManager.GetTile(gridPos.x, gridPos.y);
+        previousOccupant = CityBenchmark.CityPlacementAudit.DescribeTileOccupant(t);
+
+        if (t == null)
+        {
+            failReason = "OutOfBounds";
+            return false;
+        }
+        if (!t.buildable)
+        {
+            failReason = "BlockedByNonBuildable";
+            return false;
+        }
+        if (t.hasResource)
+        {
+            failReason = "BlockedByResource";
+            return false;
+        }
+
+        if (t.urbanType == UrbanType.Road)
+        {
+            wasExistingRoad = true;
+            return true;
+        }
 
         float dist = Vector3.Distance(t.worldPosition, transform.position);
-        if (dist > growthRadius) return false;
+        if (dist > growthRadius)
+        {
+            failReason = "OutOfGrowthRadius";
+            return false;
+        }
 
         ClaimRoad(t);
         return true;
@@ -99,59 +207,143 @@ public class SettlementGrowthEngine : MonoBehaviour
 
     void ClaimRoad(GridTile tile)
     {
-        if (tile == null) return;
+        if (tile == null || RoadPlacer.Instance == null) return;
         tile.ownerSettlement = settlement;
-        
-        // instanciação das roads para o placeRoad
-        RoadPlacer.Instance.PlaceRoad(tile);    
+
+        RoadPlacer.Instance.PlaceRoad(tile);
 
         gridManager.NotifyTileChanged(tile.x, tile.z);
-
     }
 
-    void ClaimResidential(GridTile tile)
+    void ClaimResidential(GridTile tile, Settlement owner = null)
     {
-        if (tile.building != null) Destroy(tile.building);
+        if (tile == null) return;
+
+        string prev = CityBenchmark.CityPlacementAudit.DescribeTileOccupant(tile);
+        bool hadBuilding = tile.building != null;
+        bool invalidTarget = !tile.buildable || tile.hasResource || tile.urbanType == UrbanType.Road;
+
+        if (tile.building != null)
+        {
+            tile.building.SetActive(false);
+            Destroy(tile.building);
+            tile.building = null;
+        }
+
+        Settlement effectiveOwner = owner != null ? owner : settlement;
 
         tile.urbanType       = UrbanType.Residential;
         tile.type            = TileType.Building;
         tile.isOccupied      = true;
-        tile.ownerSettlement = settlement;
+        tile.ownerSettlement = effectiveOwner;
 
         gridManager.NotifyTileChanged(tile.x, tile.z);
 
         if (residentialPrefabs != null && residentialPrefabs.Length > 0)
         {
-            GameObject prefab = residentialPrefabs[Random.Range(0, residentialPrefabs.Length)];
-            //tile.building = Instantiate(prefab, tile.worldPosition, Quaternion.Euler(0, Random.Range(0, 4) * 90f, 0));
-            tile.building = Instantiate(prefab, tile.worldPosition + Vector3.up, Quaternion.Euler(0,0,0));
+            int index = ((tile.x * 31 + tile.z * 17) & 0x7FFFFFFF) % residentialPrefabs.Length;
+            GameObject prefab = residentialPrefabs[index];
+            Transform parentTransform = effectiveOwner != null
+                ? effectiveOwner.transform
+                : (gridManager != null ? gridManager.transform : transform);
+
+            tile.building = Instantiate(prefab, tile.worldPosition + Vector3.up, Quaternion.identity, parentTransform);
+            CityBenchmark.CityPlacementAudit.RegisterSpawnedBuilding(tile.building);
+        }
+
+        if (invalidTarget)
+        {
+            CityBenchmark.CityPlacementAudit.RecordAttempt(
+                CityBenchmark.PlacementEntityKind.Residential, tile.x, tile.z, tile.x, tile.z, 1,
+                prev, "FillBlocks",
+                CityBenchmark.PlacementDecision.InvalidAcceptance, $"PlacedResidentialOn_{prev}");
+        }
+        else if (hadBuilding)
+        {
+            CityBenchmark.CityPlacementAudit.RecordValidReplacement(
+                CityBenchmark.PlacementEntityKind.Residential, tile.x, tile.z,
+                "FillBlocks", "ReplacedExistingBuilding");
+        }
+        else
+        {
+            CityBenchmark.CityPlacementAudit.RecordAttempt(
+                CityBenchmark.PlacementEntityKind.Residential, tile.x, tile.z, tile.x, tile.z, 1,
+                prev, "FillBlocks",
+                CityBenchmark.PlacementDecision.Accepted, "ClosedBlockCell");
         }
     }
 
     bool StepForwardWithDetour(ref Vector2Int pos, Vector2Int dir)
     {
         Vector2Int forward = pos + dir;
-        if (TryClaimRoad(forward))
+        if (TryClaimRoadInternal(forward, out string failReason, out string prevOccupant, out bool wasExisting))
         {
+            if (wasExisting)
+            {
+                CityBenchmark.CityPlacementAudit.RecordAttempt(
+                    CityBenchmark.PlacementEntityKind.Road, forward.x, forward.y, forward.x, forward.y, 1,
+                    prevOccupant, "LSystem_StepForward",
+                    CityBenchmark.PlacementDecision.UpdatedExistingRoad, "ExistingRoadRevisited");
+            }
+            else if (prevOccupant == "Residential")
+            {
+                CityBenchmark.CityPlacementAudit.RecordAttempt(
+                    CityBenchmark.PlacementEntityKind.Road, forward.x, forward.y, forward.x, forward.y, 1,
+                    prevOccupant, "LSystem_StepForward",
+                    CityBenchmark.PlacementDecision.InvalidAcceptance, "RoadOverwroteResidential");
+            }
+            else
+            {
+                CityBenchmark.CityPlacementAudit.RecordAttempt(
+                    CityBenchmark.PlacementEntityKind.Road, forward.x, forward.y, forward.x, forward.y, 1,
+                    prevOccupant, "LSystem_StepForward",
+                    CityBenchmark.PlacementDecision.Accepted, "FreeTile");
+            }
+
             pos = forward;
             return true;
         }
 
         Vector2Int right = new Vector2Int(dir.y, -dir.x);
         Vector2Int left = new Vector2Int(-dir.y, dir.x);
+        Vector2Int[] sides = { right, left };
+        string[] sideRules = { "LSystem_DetourRight", "LSystem_DetourLeft" };
+        int examined = 1;
 
-        foreach (var side in new[] { right, left})
+        for (int i = 0; i < sides.Length; i++)
         {
-            Vector2Int sidePos = pos + side;
+            Vector2Int sidePos = pos + sides[i];
             Vector2Int aroundPos = sidePos + dir;
 
-            if (TryClaimRoad(sidePos) && TryClaimRoad(aroundPos))
+            examined++;
+            bool sideOk = TryClaimRoadInternal(sidePos, out _, out string sidePrev, out bool sideWasExisting);
+            if (sideOk)
             {
-                pos = aroundPos;
-                return true;
+                examined++;
+                if (TryClaimRoadInternal(aroundPos, out _, out _, out _))
+                {
+                    CityBenchmark.CityPlacementAudit.RecordAttempt(
+                        CityBenchmark.PlacementEntityKind.Road, forward.x, forward.y, aroundPos.x, aroundPos.y, examined,
+                        prevOccupant, sideRules[i],
+                        CityBenchmark.PlacementDecision.Detoured, $"Forward_{failReason}_DetourSucceeded");
+                    pos = aroundPos;
+                    return true;
+                }
+
+                if (!sideWasExisting)
+                {
+                    CityBenchmark.CityPlacementAudit.RecordAttempt(
+                        CityBenchmark.PlacementEntityKind.Road, sidePos.x, sidePos.y, sidePos.x, sidePos.y, 1,
+                        sidePrev, sideRules[i],
+                        CityBenchmark.PlacementDecision.Accepted, "DetourSideClaimedBeforeAroundBlocked");
+                }
             }
         }
 
+        CityBenchmark.CityPlacementAudit.RecordAttempt(
+            CityBenchmark.PlacementEntityKind.Road, forward.x, forward.y, -1, -1, examined,
+            prevOccupant, "LSystem_DetourSearch",
+            CityBenchmark.PlacementDecision.Blocked, $"ForwardAndDetoursBlocked_{failReason}");
         return false;
     }
 
@@ -159,9 +351,15 @@ public class SettlementGrowthEngine : MonoBehaviour
     // fill
     public void FillBlocks()
     {
+        if (gridManager == null) return;
+
         int w = gridManager.GetWidth();
         int d = gridManager.GetDepth();
         var visited = new bool[w, d];
+        var borderRoadOwners = new Dictionary<Settlement, int>();
+
+        int[] dx = { 1, -1, 0, 0 };
+        int[] dz = { 0, 0, 1, -1 };
 
         for (int x = 0; x < w; x++)
         for (int z = 0; z < d; z++)
@@ -169,18 +367,16 @@ public class SettlementGrowthEngine : MonoBehaviour
             if (visited[x, z]) continue;
 
             GridTile t = gridManager.GetTile(x, z);
-            if (t == null || visited[x, z]) continue;
+            if (t == null) continue;
             if (t.urbanType != UrbanType.None || !t.buildable || t.hasResource) continue;
 
             var region = new List<GridTile>();
             var queue = new Queue<(int x, int z)>();
             queue.Enqueue((x, z));
             visited[x, z] = true;
+            borderRoadOwners.Clear();
 
             bool touchesEdgeOrOpenArea = false;
-
-            int[] dx = { 1, -1, 0, 0};
-            int[] dz = { 0, 0, 1, -1};
 
             while (queue.Count > 0)
             {
@@ -201,7 +397,15 @@ public class SettlementGrowthEngine : MonoBehaviour
                         continue;
                     }
 
-                    if (neighbor.urbanType == UrbanType.Road) continue;
+                    if (neighbor.urbanType == UrbanType.Road)
+                    {
+                        if (neighbor.ownerSettlement != null)
+                        {
+                            borderRoadOwners.TryGetValue(neighbor.ownerSettlement, out int count);
+                            borderRoadOwners[neighbor.ownerSettlement] = count + 1;
+                        }
+                        continue;
+                    }
 
                     if (neighbor.urbanType == UrbanType.None && !visited[nx, nz]
                         && neighbor.buildable && !neighbor.hasResource)
@@ -214,10 +418,31 @@ public class SettlementGrowthEngine : MonoBehaviour
 
             if (!touchesEdgeOrOpenArea)
             {
+                Settlement regionOwner = ResolveRegionOwner(borderRoadOwners);
                 foreach (var tile in region)
-                    ClaimResidential(tile);
+                    ClaimResidential(tile, regionOwner);
             }
         }
+    }
+
+    private Settlement ResolveRegionOwner(Dictionary<Settlement, int> borderRoadOwners)
+    {
+        Settlement best = null;
+        int bestCount = -1;
+
+        foreach (var kvp in borderRoadOwners)
+        {
+            if (kvp.Key == null) continue;
+            if (kvp.Value > bestCount ||
+                (kvp.Value == bestCount && best != null &&
+                 string.CompareOrdinal(kvp.Key.settlementName, best.settlementName) < 0))
+            {
+                best = kvp.Key;
+                bestCount = kvp.Value;
+            }
+        }
+
+        return best != null ? best : settlement;
     }
 
     // HELPERS

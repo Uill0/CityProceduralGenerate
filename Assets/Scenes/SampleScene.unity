@@ -150,10 +150,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CityGenerate
   gridManager: {fileID: 1285736036}
+  settlementsParent: {fileID: 0}
   settlementPrefab: {fileID: 4862012377149524066, guid: 01b67afb7188a6d4c873b7a2dd0575ee, type: 3}
-  villageCount: 3
-  minDistance: 20
-  poissonAttempts: 20
+  villageCount: 1
+  minDistance: 1
+  spawnOnStart: 1
+  roadSeed: 54321
   villageNames:
   - Arvore
   - Pedra
@@ -707,7 +709,6 @@ MonoBehaviour:
   gridDepth: 4
   resourceTypes:
   - {fileID: 11400000, guid: 8dd9755977a42cb4d96695bf3d7b4020, type: 2}
-  - {fileID: 11400000, guid: 8926c95601b938d4ab05ed63d55e5ac2, type: 2}
   regionCount: 40
   biomeTypeCount: 3
   biomeSeed: 0
@@ -851,6 +852,99 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1513643212
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1513643214}
+  - component: {fileID: 1513643213}
+  m_Layer: 0
+  m_Name: CityBenchmark
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1513643213
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1513643212}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8c3e361b5f0ef194da279399e088b9bd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CityBenchmark.CityBenchmarkRunner
+  config: {fileID: 11400000, guid: d7c93d0ee39009140bcf17a9eecd4c15, type: 2}
+  runOnStart: 0
+  disableSceneGeneratorsDuringRun: 1
+  centerCameraOnMap: 1
+  benchmarkCamera: {fileID: 330585545}
+  lastJsonOutputPath: 
+  lastHistoryOutputPath: 
+  lastReport:
+    schemaVersion: 1.0
+    runLabel: 
+    timestampUtc: 
+    unityVersion: 
+    config:
+      chunkWidth: 50
+      chunkDepth: 50
+      gridWidth: 10
+      gridDepth: 10
+      tileSize: 1
+      villageCount: 1
+      minDistance: 0
+      maxInitialTicks: 0
+      overrideGrowthRadius: 0
+      growthRadiusOverride: 0
+      overrideLSystemRules: 0
+      determinismRunsPerSeed: 0
+      maxGenerationTimeMs: 0
+      minRoadConnectivityRatio: 0
+      minResidentialTilesPerSettlement: 0
+      checkGeometryBounds: 0
+      geometryOverlapTolerance: 0
+    summary:
+      totalSeeds: 0
+      totalRuns: 0
+      deterministicSeedsPassed: 0
+      passedRuns: 0
+      avgTotalGenerationTimeMs: 0
+      maxTotalGenerationTimeMs: 0
+      avgSettlementRoadConnectivityRatio: 0
+      avgResidentialTiles: 0
+      totalInvalidAcceptances: 0
+      totalOccupancyIssues: 0
+      totalProhibitedVisualOverlaps: 0
+    seedDiversity:
+      seedsTested: 0
+      uniqueCityLayouts: 0
+      uniqueSettlementLayouts: 0
+      cityVariesWithSeed: 0
+      explanation: 
+    seedResults: []
+--- !u!4 &1513643214
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1513643212}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 31.63857, y: 0, z: 48.08547}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -864,3 +958,4 @@ SceneRoots:
   - {fileID: 418009416}
   - {fileID: 1262190136}
   - {fileID: 86504697}
+  - {fileID: 1513643214}

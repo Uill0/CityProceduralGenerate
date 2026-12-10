@@ -100,9 +100,13 @@ public class SettlementController : MonoBehaviour
         _frontierBuffer.Clear();
         _frontierBuffer.AddRange(frontier);
 
-        // Pega aleatório do buffer — O(1), sem iterar tudo
-        int index      = Random.Range(0, _frontierBuffer.Count);
-        Vector2Int pos = _frontierBuffer[index];
+        // Pega próximo candidato de forma determinística
+        _frontierBuffer.Sort((a, b) =>
+        {
+            int cmpX = a.x.CompareTo(b.x);
+            return cmpX != 0 ? cmpX : a.y.CompareTo(b.y);
+        });
+        Vector2Int pos = _frontierBuffer[0];
         frontier.Remove(pos);
 
         GridTile chosen = engine.gridManager.GetTile(pos.x, pos.y);
@@ -119,7 +123,8 @@ public class SettlementController : MonoBehaviour
         bool isInsideBlock     = engine.HasOppositeRoadsPublic(tile.x, tile.z);
         int  roadNeighbors     = engine.CountNearbyRoads(tile.x, tile.z);
         bool wouldDoubleRoad   = engine.CheckIfCreatesDoubleRoad(tile.x, tile.z);
-        bool forceCross        = Random.Range(0, 100) < chanceCross;
+        int  deterministicRoll = ((tile.x * 37 + tile.z * 17) & 0x7FFFFFFF) % 100;
+        bool forceCross        = deterministicRoll < chanceCross;
 
         if (forceCross || (!isInsideBlock && roadNeighbors < 3 && !wouldDoubleRoad))
         {
