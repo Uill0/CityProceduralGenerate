@@ -25,17 +25,6 @@
 *.opendb
 *.VC.db
 
-# Bloqueio temporário de Modelos 3D
-*.fbx
-*.obj
-*.blend
-*.blend1
-*.dae
-*.3ds
-*.max
-*.ma
-*.mb
-
 # Bloqueio temporário de Texturas e Imagens pesadas
 *.psd
 *.tga
